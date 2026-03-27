@@ -1,0 +1,416 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個人學習檔案 | 傅品諺 - 國立臺灣大學醫學系申請</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #e7f1ff;
+            --accent-color: #20c997;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        /* 導覽列 */
+        nav {
+            background: var(--white);
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 英雄頁 */
+        .hero {
+            height: 500px;
+            background: linear-gradient(135deg, #0056b3 0%, #00a8ff 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+
+        .badge-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* 區塊樣式 */
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 50%;
+            height: 3px;
+            background: var(--accent-color);
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+        }
+
+        /* 卡片設計 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .card li::before {
+            content: '•';
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 志工經驗區 */
+        .volunteer-item {
+            background: var(--white);
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .v-icon {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .v-content h4 {
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .v-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        /* 頁尾 */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-info {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+
+        /* 動態效果 */
+        .fade-in {
+            animation: fadeIn 1s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            section { padding: 50px 5%; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">PORTFOLIO.</div>
+        <ul class="nav-links">
+            <li><a href="#about">個人資料</a></li>
+            <li><a href="#achievements">競賽成就</a></li>
+            <li><a href="#volunteer">志工服務</a></li>
+            <li><a href="#plan">學習計畫</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1 class="fade-in">傅品諺</h1>
+        <p class="fade-in">薇閣高中 數理資優班 | 國立臺灣大學醫學系 申請生</p>
+        <div class="badge-container fade-in">
+            <span class="hero-badge">化學奧林匹亞 銅獎</span>
+            <span class="hero-badge">APX 化學高級銀牌</span>
+            <span class="hero-badge">圍棋 6 段</span>
+        </div>
+    </div>
+
+    <!-- 個人資料區 -->
+    <section id="about">
+        <div class="section-title">
+            <h2>個人背景與檢定</h2>
+        </div>
+        <div class="grid-container">
+            <div class="card">
+                <h3>學科檢定證照</h3>
+                <ul>
+                    <li>APX 化學高級銀牌</li>
+                    <li>APX 生物、數學、物理 高級通過</li>
+                    <li>GEPT 全民英檢中高級通過</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>多元才藝</h3>
+                <ul>
+                    <li>圍棋 6 段</li>
+                    <li>英國皇家鋼琴檢定 5 級</li>
+                    <li>小提琴演奏專長</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>校內經歷</h3>
+                <ul>
+                    <li>化學小老師、數學小老師</li>
+                    <li>清大資優人才培育計畫 - 生命科學</li>
+                    <li>長庚大學臨床醫學研究所實驗室參與</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 競賽成就區 -->
+    <section id="achievements" style="background-color: var(--secondary-color);">
+        <div class="section-title">
+            <h2>學術競賽表現</h2>
+        </div>
+        <div class="grid-container">
+            <div class="card">
+                <h3>生物 / 化學</h3>
+                <ul>
+                    <li>化學奧林匹亞 銅獎</li>
+                    <li>生物奧林匹亞 初賽特優 (全國前 54 名)</li>
+                    <li>清華盃化學決賽 銀牌</li>
+                    <li>清華盃初賽 個人成績優良獎</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>數學 / 物理</h3>
+                <ul>
+                    <li>AMC 10/12 Outstanding (Top 3%)</li>
+                    <li>獲邀參加 AIME 美國數學邀請賽</li>
+                    <li>TRML 全國團體銅牌獎 / 北區二等獎</li>
+                    <li>物理奧林匹亞初賽通過</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>語文與人文</h3>
+                <ul>
+                    <li>臺北市國語文競賽 字音字形佳作</li>
+                    <li>具備良好的組織能力與臨場穩定性</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 志工服務區 -->
+    <section id="volunteer">
+        <div class="section-title">
+            <h2>人文關懷與志工服務</h2>
+        </div>
+        <div class="volunteer-item">
+            <div class="v-icon">醫</div>
+            <div class="v-content">
+                <h4>自閉症周末籃球體驗營志工</h4>
+                <p>學會觀察學員的細微反應，將複雜動作拆解為簡單單元。透過肢體引導與親自示範，給予最適合的協助，理解到觀察細節與靈活調整是助人的關鍵。</p>
+            </div>
+        </div>
+        <div class="volunteer-item">
+            <div class="v-icon">學</div>
+            <div class="v-content">
+                <h4>澎湖曬書小學堂線上課程志工</h4>
+                <p>透過實驗（如熔岩燈、白板筆漂浮）激發偏鄉孩童對科學的興趣。在遠距教學中學習掌握每位學員的吸收程度，並隨時調整教學節奏。</p>
+            </div>
+        </div>
+        <div class="volunteer-item">
+            <div class="v-icon">輔</div>
+            <div class="v-content">
+                <h4>校內課業輔導與社會服務</h4>
+                <p>協助學弟妹準備會考，運用啟發式提問引導邏輯思考。此外也積極參與陽明山淨山與白沙灣淨灘，實踐環境保護與社會責任。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 學習計畫區 -->
+    <section id="plan" style="background-color: var(--bg-light);">
+        <div class="section-title">
+            <h2>未來學習規劃</h2>
+        </div>
+        <div class="grid-container">
+            <div class="card" style="border-top-color: var(--accent-color);">
+                <h3>短期 (入學前)</h3>
+                <ul>
+                    <li>學習閩南語 (台大開放式課程)</li>
+                    <li>研讀國際醫學期刊提升專業英文</li>
+                    <li>維持音樂興趣與運動習慣</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top-color: var(--accent-color);">
+                <h3>中期 (大學階段)</h3>
+                <ul>
+                    <li>扎實完成醫學必修課程</li>
+                    <li>跨領域學習 Python 程式與心理學</li>
+                    <li>加入台大醫服團投入偏鄉醫療</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top-color: var(--accent-color);">
+                <h3>遠期 (生涯展望)</h3>
+                <ul>
+                    <li>爭取國際交換與臨床進修</li>
+                    <li>投入 PGY 訓練，磨練診斷能力</li>
+                    <li>持續關注前瞻醫學科技發展</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>傅品諺 | 個人學習檔案 (升學申請版)</p>
+        <div class="footer-info">
+            薇閣高中數理資優班 · 國立臺灣大學醫學系申請資料整理自備審文案
+        </div>
+    </footer>
+
+</body>
+</html>
